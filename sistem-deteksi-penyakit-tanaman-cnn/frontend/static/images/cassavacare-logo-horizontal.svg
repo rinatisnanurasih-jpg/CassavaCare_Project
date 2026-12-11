@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" fill="none">
+  <!-- Icon Badge -->
+  <g transform="translate(2 2) scale(0.8125)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#EAF7EE" stroke="#C5E8D1" stroke-width="2"/>
+    <g stroke="#2A8C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 21V15C13 13.8954 13.8954 13 15 13H21"/>
+      <path d="M43 13H49C50.1046 13 51 13.8954 51 15V21"/>
+      <path d="M13 43V49C13 50.1046 13.8954 51 15 51H21"/>
+      <path d="M43 51H49C50.1046 51 51 50.1046 51 49V43"/>
+    </g>
+    <g transform="translate(32 41)">
+      <path d="M0 0V7.5" stroke="#184E35" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M0 0C-3 -7 -2.8 -14 0 -18.5C2.8 -14 3 -7 0 0Z" transform="rotate(-74)" fill="#2A8C55"/>
+      <path d="M0 0C-3 -7 -2.8 -14 0 -18.5C2.8 -14 3 -7 0 0Z" transform="rotate(74)" fill="#2A8C55"/>
+      <path d="M0 0C-3.2 -8 -3 -17 0 -22.5C3 -17 3.2 -8 0 0Z" transform="rotate(-37)" fill="#1D6642"/>
+      <path d="M0 0C-3.2 -8 -3 -17 0 -22.5C3 -17 3.2 -8 0 0Z" transform="rotate(37)" fill="#1D6642"/>
+      <path d="M0 0C-3.4 -9 -3.2 -19 0 -25.5C3.2 -19 3.4 -9 0 0Z" fill="#184E35"/>
+      <path d="M0 -3V-20" stroke="#A7E3BE" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <line x1="16" y1="33" x2="48" y2="33" stroke="#52B788" stroke-width="1.5" stroke-dasharray="3 2.5" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="64" y="36" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#184E35">Cassava</tspan><tspan fill="#2A8C55">Care</tspan>
+  </text>
+</svg>

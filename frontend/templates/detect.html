@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deteksi Penyakit | CassavaCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="detect-body">
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="navbar dashboard-navbar">
+
+        <a href="/" class="dashboard-logo">
+            <img
+                src="{{ url_for('static', filename='images/cassavacare-logo-horizontal.svg') }}"
+                alt="CassavaCare Logo"
+            >
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('about') }}"
+               class="{{ 'active' if request.endpoint == 'about' else '' }}">
+                Tentang
+            </a>
+
+            <a href="{{ url_for('disease_information') }}"
+               class="{{ 'active' if request.endpoint == 'disease_information' else '' }}">
+                Informasi Penyakit
+            </a>
+
+            <a href="{{ url_for('detect') }}"
+               class="{{ 'active' if request.endpoint == 'detect' else '' }}">
+                Deteksi
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="detect-main">
+
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="detect-hero">
+
+            <div class="detect-hero-content">
+
+                <div class="detect-eyebrow">
+                    <span class="label-dot"></span>
+                    CASSAVA LEAF DISEASE DETECTION
+                </div>
+
+                <h1>
+                    Deteksi Penyakit
+                    <span>Daun Singkong</span>
+                </h1>
+
+                <p>
+                    Unggah foto daun singkong untuk melakukan
+                    identifikasi awal kondisi tanaman menggunakan
+                    teknologi Deep Learning.
+                </p>
+
+                <div class="detect-info-tags">
+                    <span>✓ 5 Kategori Klasifikasi</span>
+                    <span>✓ Image Classification</span>
+                </div>
+
+            </div>
+
+
+            <div class="detect-hero-icon">
+
+                <div class="detect-icon-circle">
+                    <span>🍃</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             UPLOAD SECTION
+        ====================================== -->
+
+        <section class="detect-workspace">
+
+
+            <!-- HEADING -->
+
+            <div class="detect-section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        MULAI IDENTIFIKASI
+                    </span>
+
+                    <h2>Unggah Gambar Daun</h2>
+
+                    <p>
+                        Pilih gambar dari perangkat atau gunakan kamera
+                        untuk mengambil foto daun singkong secara langsung.
+                    </p>
+
+                </div>
+
+
+                <div class="step-indicator">
+
+                    <span>01</span>
+
+                    <div>
+                        <strong>Upload Gambar</strong>
+                        <small>Langkah pertama</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- GRID UPLOAD -->
+
+            <div class="detect-grid">
+
+
+                <!-- =================================
+                     KOLOM UPLOAD
+                ================================== -->
+
+                <div class="upload-panel">
+
+
+                    <div class="upload-panel-heading">
+
+                        <div class="upload-panel-icon">
+                            ↑
+                        </div>
+
+                        <div>
+                            <h3>Pilih Gambar Daun</h3>
+                            <p>Pilih sumber gambar yang ingin digunakan.</p>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         FORM UPLOAD
+                    ================================== -->
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('detect') }}"
+                        enctype="multipart/form-data"
+                        id="uploadForm"
+                    >
+
+
+                        <!-- PILIH SUMBER GAMBAR -->
+
+                        <div class="image-source-options">
+
+
+                            <!-- UPLOAD GAMBAR -->
+
+                            <button
+                                type="button"
+                                class="source-option"
+                                id="chooseFileButton"
+                            >
+
+                                <span class="source-option-icon">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="27"
+                                        height="27"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="4"
+                                            width="18"
+                                            height="16"
+                                            rx="2"
+                                        />
+
+                                        <circle cx="8.5" cy="9" r="1.5"/>
+
+                                        <path d="m21 15-5-5L5 20"/>
+
+                                        <path d="M12 12V7"/>
+
+                                        <path d="M9.5 9.5 12 7l2.5 2.5"/>
+                                    </svg>
+                                </span>
+
+
+                                <span class="source-option-text">
+
+                                    <strong>Upload Gambar</strong>
+
+                                    <small>
+                                        Pilih dari perangkat
+                                    </small>
+
+                                </span>
+
+                            </button>
+
+
+
+                            <!-- KAMERA -->
+
+                            <button
+                                type="button"
+                                class="source-option"
+                                id="openCameraButton"
+                            >
+
+                                <span class="source-option-icon">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="27"
+                                        height="27"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+
+                                        <circle cx="12" cy="13" r="4"/>
+                                    </svg>
+
+                                </span>
+
+
+                                <span class="source-option-text">
+
+                                    <strong>Gunakan Kamera</strong>
+
+                                    <small>
+                                        Ambil foto langsung
+                                    </small>
+
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+
+
+                        <!-- INPUT FILE -->
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            hidden
+                            required
+                        >
+
+
+
+                        <!-- =================================
+                             DRAG AND DROP
+                        ================================== -->
+
+                        <label
+                            for="imageInput"
+                            class="upload-dropzone"
+                            id="dropZone"
+                        >
+
+                            <div class="upload-cloud-icon">
+                                ☁
+                            </div>
+
+                            <h3>Seret gambar ke sini</h3>
+
+                            <p>
+                                atau pilih gambar melalui tombol di atas
+                            </p>
+
+                            <small>
+                                JPG, JPEG, PNG, atau WEBP
+                            </small>
+
+                        </label>
+
+
+
+                        <!-- =================================
+                             INFORMASI FILE
+                        ================================== -->
+
+                        <div
+                            class="file-information {% if uploaded_image %}show{% endif %}"
+                            id="fileInformation"
+                        >
+
+                            <div class="file-info-icon">
+                                🖼
+                            </div>
+
+                            <div class="file-info-text">
+
+                                <strong id="fileName">
+
+                                    {% if uploaded_image %}
+
+                                        {% if original_filename is defined and original_filename %}
+                                            {{ original_filename }}
+                                        {% else %}
+                                            {{ uploaded_image }}
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        Belum ada gambar dipilih
+
+                                    {% endif %}
+
+                                </strong>
+
+
+                                <small id="fileSize">
+
+                                    {% if uploaded_file_size is defined and uploaded_file_size is not none %}
+
+                                        {{ "%.2f"|format(uploaded_file_size / (1024 * 1024)) }} MB
+
+                                    {% else %}
+
+                                        Ukuran file akan ditampilkan di sini
+
+                                    {% endif %}
+
+                                </small>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                id="removeImage"
+                                class="remove-image-btn"
+                                aria-label="Hapus gambar pilihan"
+                            >
+                                ✕
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- =================================
+                             PREVIEW GAMBAR
+                             TETAP DI BAGIAN UPLOAD
+                        ================================== -->
+
+                        <div
+                            class="image-preview-card {% if uploaded_image %}show{% endif %}"
+                            id="previewCard"
+                        >
+
+                            <div class="preview-heading">
+
+                                <h4>Preview Gambar</h4>
+
+                                <span id="previewCaption">
+
+                                    {% if uploaded_image %}
+                                        Gambar berhasil diunggah
+                                    {% else %}
+                                        Gambar yang dipilih
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <img
+                                id="previewImage"
+
+                                {% if uploaded_image %}
+
+                                    src="{{ url_for(
+                                        'static',
+                                        filename='uploads/' + uploaded_image
+                                    ) }}"
+
+                                {% else %}
+
+                                    src=""
+
+                                {% endif %}
+
+                                alt="Preview daun singkong"
+                            >
+
+                        </div>
+
+
+
+                        <!-- PESAN VALIDASI CLIENT -->
+
+                        <div
+                            class="client-error"
+                            id="clientError"
+                            role="alert"
+                            aria-live="polite"
+                        ></div>
+
+
+
+                        <!-- TOMBOL UPLOAD -->
+
+                        <button
+                            type="submit"
+                            id="submitButton"
+                            class="detect-submit-btn"
+                            disabled
+                        >
+
+                            <span>Unggah Gambar</span>
+
+                            <span>→</span>
+
+                        </button>
+
+
+                    </form>
+
+
+
+                    <!-- CATATAN KEAMANAN -->
+
+                    <div class="upload-security-note">
+
+                        <span>🔒</span>
+
+                        <p>
+                            Gambar akan diperiksa terlebih dahulu
+                            sebelum disimpan dan diproses oleh sistem.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     KOLOM PANDUAN UPLOAD
+                ================================== -->
+
+                <aside class="upload-guide">
+
+
+                    <div class="guide-header">
+
+                        <span class="guide-icon">✦</span>
+
+                        <h3>Panduan Upload</h3>
+
+                    </div>
+
+
+                    <p>
+                        Untuk mendapatkan hasil pengolahan citra
+                        yang lebih baik, gunakan gambar dengan
+                        kondisi berikut.
+                    </p>
+
+
+
+                    <div class="guide-item">
+
+                        <span class="guide-check">✓</span>
+
+                        <div>
+
+                            <strong>Gambar Jelas</strong>
+
+                            <small>
+                                Gunakan foto daun yang tidak buram.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="guide-item">
+
+                        <span class="guide-check">✓</span>
+
+                        <div>
+
+                            <strong>Objek Daun Terlihat</strong>
+
+                            <small>
+                                Pastikan daun singkong terlihat dengan jelas.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="guide-item">
+
+                        <span class="guide-check">✓</span>
+
+                        <div>
+
+                            <strong>Pencahayaan Cukup</strong>
+
+                            <small>
+                                Hindari gambar yang terlalu gelap.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="guide-item">
+
+                        <span class="guide-check">✓</span>
+
+                        <div>
+
+                            <strong>Ukuran File</strong>
+
+                            <small>
+                                Maksimal ukuran gambar adalah 10 MB.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FORMAT YANG DIDUKUNG -->
+
+                    <div class="supported-format">
+
+                        <strong>Format yang didukung</strong>
+
+                        <div class="format-tags">
+
+                            <span>JPG</span>
+                            <span>JPEG</span>
+                            <span>PNG</span>
+                            <span>WEBP</span>
+
+                        </div>
+
+                    </div>
+
+
+                </aside>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PESAN DARI BACKEND
+        ====================================== -->
+
+        {% if message %}
+
+        <section class="upload-result success-result">
+
+            <div class="result-message-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <h3>Proses Berhasil</h3>
+
+                <p>{{ message }}</p>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        {% if error %}
+
+        <section class="upload-result error-result">
+
+            <div class="result-message-icon">
+                !
+            </div>
+
+            <div>
+
+                <h3>Proses Tidak Berhasil</h3>
+
+                <p>{{ error }}</p>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- =====================================
+             HASIL KLASIFIKASI CNN
+             FOTO TIDAK DITAMPILKAN ULANG
+        ====================================== -->
+
+        {% if uploaded_image and prediction %}
+
+        <section
+            class="uploaded-result-section"
+            id="predictionResultSection"
+        >
+
+
+            <!-- HEADING HASIL -->
+
+            <div class="detect-section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        HASIL IDENTIFIKASI
+                    </span>
+
+                    <h2>Hasil Analisis Model CNN</h2>
+
+                    <p>
+                        Berikut hasil identifikasi penyakit berdasarkan
+                        gambar yang telah diunggah pada bagian sebelumnya.
+                    </p>
+
+                </div>
+
+
+                <span class="uploaded-status">
+                    ✓ Berhasil diproses
+                </span>
+
+            </div>
+
+
+
+            <!-- KARTU HASIL PREDIKSI -->
+
+            <div class="prediction-result-panel">
+
+
+                <!-- HEADER -->
+
+                <div class="prediction-result-heading">
+
+                    <span class="prediction-label">
+                        HASIL KLASIFIKASI CNN
+                    </span>
+
+                    <span class="prediction-code">
+                        {{ prediction.code }}
+                    </span>
+
+                </div>
+
+
+
+                <!-- PREDIKSI UTAMA -->
+
+                <div class="prediction-main-result">
+
+                    <div class="prediction-leaf-icon">
+                        🍃
+                    </div>
+
+
+                    <div class="prediction-main-text">
+
+                        <span>Prediksi kondisi daun</span>
+
+                        <h3>
+                            {{ prediction.name }}
+                        </h3>
+
+                        <p>
+                            Model CNN mengidentifikasi gambar
+                            sebagai kelas {{ prediction.code }}.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONFIDENCE -->
+
+                <div class="prediction-confidence">
+
+                    <div class="confidence-heading">
+
+                        <strong>
+                            Tingkat Keyakinan Model
+                        </strong>
+
+                        <strong>
+                            {{ "%.2f"|format(prediction.confidence) }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="confidence-track">
+
+                        <div
+                            class="confidence-value"
+                            style="width: {{ prediction.confidence }}%;"
+                        ></div>
+
+                    </div>
+
+
+                    <small>
+                        Nilai ini merupakan probabilitas keluaran model,
+                        bukan jaminan diagnosis yang pasti.
+                    </small>
+
+                </div>
+
+
+
+                <!-- PROBABILITAS SETIAP KELAS -->
+
+                <div class="prediction-probabilities">
+
+                    <h4>Probabilitas Setiap Kelas</h4>
+
+
+                    {% for item in prediction.probabilities %}
+
+                    <div class="probability-item">
+
+                        <div class="probability-heading">
+
+                            <span>
+                                {{ item.code }}
+                            </span>
+
+                            <strong>
+                                {{ "%.2f"|format(item.probability) }}%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="probability-track">
+
+                            <div
+                                class="probability-value {% if item.code == prediction.code %}probability-active{% endif %}"
+                                style="width: {{ item.probability }}%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+
+                <!-- INFORMASI PENYAKIT -->
+
+                {% if prediction.description or prediction.symptoms %}
+
+                <div class="prediction-disease-information">
+
+                    <h4>Informasi Penyakit</h4>
+
+
+                    {% if prediction.description %}
+
+                    <div class="prediction-info-item">
+
+                        <strong>Deskripsi</strong>
+
+                        <p>
+                            {{ prediction.description }}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+
+
+                    {% if prediction.symptoms %}
+
+                    <div class="prediction-info-item">
+
+                        <strong>Gejala</strong>
+
+                        <p>
+                            {{ prediction.symptoms }}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- REKOMENDASI PENANGANAN -->
+
+                {% if prediction.recommendations %}
+
+                <div class="prediction-recommendations">
+
+                    <h4>Rekomendasi Penanganan</h4>
+
+
+                    <ul>
+
+                        {% for recommendation in prediction.recommendations %}
+
+                        <li>
+                            {{ recommendation }}
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+
+
+                    {% if prediction.recommendation_note %}
+
+                    <p class="recommendation-note">
+                        {{ prediction.recommendation_note }}
+                    </p>
+
+                    {% endif %}
+
+
+
+                    {% if prediction.recommendation_source
+                          and prediction.recommendation_url %}
+
+                    <p class="recommendation-source">
+
+                        Sumber:
+
+                        <a
+                            href="{{ prediction.recommendation_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {{ prediction.recommendation_source }}
+                        </a>
+
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- DISCLAIMER -->
+
+                <div class="prediction-disclaimer">
+
+                    <strong>Catatan penggunaan</strong>
+
+                    <p>
+                        Hasil klasifikasi ini merupakan identifikasi awal
+                        berdasarkan citra daun. Hasil model sebaiknya
+                        dipertimbangkan bersama pengamatan kondisi tanaman
+                        dan saran tenaga ahli pertanian.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- =====================================
+             MODAL KAMERA
+        ====================================== -->
+
+        <div
+            class="camera-modal"
+            id="cameraModal"
+            aria-hidden="true"
+            hidden
+        >
+
+            <div
+                class="camera-backdrop"
+                id="cameraBackdrop"
+            ></div>
+
+
+            <div
+                class="camera-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="cameraTitle"
+            >
+
+
+                <!-- HEADER MODAL -->
+
+                <div class="camera-dialog-header">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            CASSAVACARE CAMERA
+                        </span>
+
+                        <h3 id="cameraTitle">
+                            Ambil Foto Daun Singkong
+                        </h3>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="camera-close"
+                        id="closeCamera"
+                        aria-label="Tutup kamera"
+                    >
+                        ✕
+                    </button>
+
+                </div>
+
+
+
+                <!-- VIDEO KAMERA -->
+
+                <div class="camera-video-container">
+
+                    <video
+                        id="cameraVideo"
+                        autoplay
+                        playsinline
+                        muted
+                    ></video>
+
+                </div>
+
+
+
+                <!-- STATUS KAMERA -->
+
+                <p
+                    class="camera-status"
+                    id="cameraStatus"
+                    aria-live="polite"
+                >
+                    Siapkan kamera untuk mengambil gambar.
+                </p>
+
+
+
+                <!-- TOMBOL KAMERA -->
+
+                <div class="camera-actions">
+
+                    <button
+                        type="button"
+                        class="camera-cancel-btn"
+                        id="cancelCamera"
+                    >
+                        Batal
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="camera-capture-btn"
+                        id="capturePhoto"
+                        disabled
+                    >
+
+                        <span>●</span>
+                        Ambil Foto
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="footer-brand">
+            🌿 CassavaCare
+        </div>
+
+        <p>
+            Sistem Deteksi Penyakit Daun Singkong
+            Berbasis Citra Digital
+        </p>
+
+        <small>
+            © 2026 CassavaCare. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT EKSTERNAL
+    ====================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/detect.js') }}"
+        defer
+    ></script>
+
+
+</body>
+
+</html>

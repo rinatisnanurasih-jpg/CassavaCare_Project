@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Informasi Penyakit | CassavaCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="disease-page">
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="navbar dashboard-navbar">
+
+    <a href="/" class="dashboard-logo">
+    <img
+        src="{{ url_for('static', filename='images/cassavacare-logo-horizontal.svg') }}"
+        alt="CassavaCare Logo"
+    >
+    </a>
+
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/deteksi">Deteksi</a>
+            <a href="/riwayat">Riwayat</a>
+            <a href="/penyakit" class="active">
+                Informasi Penyakit</a>
+            <a href="/statistik">Statistik</a>
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="disease-main">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="disease-hero">
+
+            <div class="disease-hero-content">
+
+                <span class="disease-eyebrow">
+                    CASSAVA DISEASE KNOWLEDGE
+                </span>
+
+                <h1>
+                    Kenali Penyakit
+                    <span>Daun Singkong</span>
+                </h1>
+
+                <p>
+                    Pelajari karakteristik, deskripsi, dan gejala
+                    dari berbagai kategori penyakit daun singkong
+                    yang digunakan dalam sistem CassavaCare.
+                </p>
+
+                <div class="disease-hero-tags">
+                    <span>✓ 5 Kategori Klasifikasi</span>
+                    <span>✓ Informasi Penyakit</span>
+                </div>
+
+            </div>
+
+            <div class="disease-hero-visual">
+                <div class="disease-visual-circle">
+                    <span>🌿</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIK KATEGORI -->
+
+        <section class="disease-stat-grid">
+
+            <div class="disease-stat-card">
+
+                <div class="disease-stat-icon green-stat">
+                    ◈
+                </div>
+
+                <div>
+                    <h2>{{ diseases|length }}</h2>
+                    <p>Total Kategori</p>
+                    <small>Kategori klasifikasi</small>
+                </div>
+
+            </div>
+
+
+            <div class="disease-stat-card">
+
+                <div class="disease-stat-icon orange-stat">
+                    ✿
+                </div>
+
+                <div>
+                    <h2>
+                        {{ diseases
+                           |rejectattr('code', 'equalto', 'HEALTHY')
+                           |list|length }}
+                    </h2>
+
+                    <p>Kategori Penyakit</p>
+                    <small>Penyakit daun singkong</small>
+                </div>
+
+            </div>
+
+
+            <div class="disease-stat-card">
+
+                <div class="disease-stat-icon blue-stat">
+                    ✓
+                </div>
+
+                <div>
+                    <h2>
+                        {{ diseases
+                           |selectattr('code', 'equalto', 'HEALTHY')
+                           |list|length }}
+                    </h2>
+
+                    <p>Kategori Sehat</p>
+                    <small>Normal leaf</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMASI KATEGORI -->
+
+        <section class="disease-content-section">
+
+            <div class="disease-section-heading">
+
+                <div>
+                    <span class="disease-section-eyebrow">
+                        DISEASE CATEGORIES
+                    </span>
+
+                    <h2>Daftar Kategori Penyakit</h2>
+
+                    <p>
+                        Informasi lima kelas yang digunakan
+                        untuk proses klasifikasi daun singkong.
+                    </p>
+                </div>
+
+                <div class="disease-total-label">
+                    {{ diseases|length }} Kategori
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="disease-search-area">
+
+                <div class="disease-search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="diseaseSearch"
+                        placeholder="Cari nama penyakit atau kode kategori..."
+                        aria-label="Cari kategori penyakit"
+                    >
+
+                </div>
+
+            </div>
+
+
+            {% if error %}
+
+                <div class="disease-error">
+                    {{ error }}
+                </div>
+
+            {% elif diseases %}
+
+
+                <!-- DISEASE GRID -->
+
+                <div class="disease-grid-modern"
+                     id="diseaseGrid">
+
+
+                    {% for disease in diseases %}
+
+                    <article
+                        class="disease-modern-card
+                        {% if disease.code == 'HEALTHY' %}
+                            healthy-card
+                        {% endif %}"
+                        data-search="{{ disease.name|lower }} {{ disease.code|lower }} {{ disease.description|lower }}"
+                    >
+
+                        <!-- CARD HEADER -->
+
+                        <div class="disease-modern-header">
+
+                            <div class="disease-category-icon">
+
+                                {% if disease.code == 'HEALTHY' %}
+                                    🌱
+                                {% else %}
+                                    🍃
+                                {% endif %}
+
+                            </div>
+
+                            <div class="disease-category-badge">
+
+                                {% if disease.code == 'HEALTHY' %}
+                                    <span class="healthy-badge">
+                                        DAUN SEHAT
+                                    </span>
+                                {% else %}
+                                    <span class="sick-badge">
+                                        PENYAKIT
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CARD BODY -->
+
+                        <div class="disease-modern-body">
+
+                            <div class="disease-class-label">
+                                KATEGORI {{ disease.class_index }}
+                                · {{ disease.code }}
+                            </div>
+
+                            <h3>
+                                {{ disease.name }}
+                            </h3>
+
+
+                            <div class="disease-info-block">
+
+                                <h4>
+                                    <span>ⓘ</span>
+                                    Deskripsi
+                                </h4>
+
+                                <p>
+                                    {{ disease.description }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="disease-info-block">
+
+                                <h4>
+                                    <span>⌕</span>
+                                    Gejala
+                                </h4>
+
+                                <p>
+                                    {{ disease.symptoms }}
+                                </p>
+
+                            </div>
+
+                        </div>
+<!-- REKOMENDASI PENANGANAN -->
+
+<div class="disease-recommendation-block">
+
+    <div class="recommendation-heading">
+        <span class="recommendation-icon">✚</span>
+
+        <h4>Rekomendasi Penanganan</h4>
+    </div>
+
+    {% if disease.recommendations %}
+
+        <ol class="recommendation-list">
+
+            {% for item in disease.recommendations %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ol>
+
+    {% else %}
+
+        <p>Rekomendasi belum tersedia.</p>
+
+    {% endif %}
+
+    {% if disease.recommendation_note %}
+
+        <div class="recommendation-note">
+            <strong>Catatan:</strong>
+            {{ disease.recommendation_note }}
+        </div>
+
+    {% endif %}
+
+    {% if disease.recommendation_source %}
+
+        <div class="recommendation-source">
+
+            <span>Sumber referensi:</span>
+
+            {% if disease.recommendation_url %}
+
+                <a
+                    href="{{ disease.recommendation_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {{ disease.recommendation_source }}
+                </a>
+
+            {% else %}
+
+                <span>{{ disease.recommendation_source }}</span>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+                        <div class="disease-card-footer">
+
+                            <span>
+                                CassavaCare Classification
+                            </span>
+
+                            <span class="disease-footer-code">
+                                {{ disease.code }}
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- SEARCH EMPTY STATE -->
+
+                <div
+                    class="disease-no-results"
+                    id="diseaseNoResults"
+                    hidden
+                >
+
+                    <div>⌕</div>
+
+                    <h3>Kategori Tidak Ditemukan</h3>
+
+                    <p>
+                        Coba gunakan kata pencarian lainnya.
+                    </p>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <div class="disease-empty">
+
+                    <div>📂</div>
+
+                    <h3>Informasi Belum Tersedia</h3>
+
+                    <p>
+                        Data kategori penyakit belum ditemukan
+                        di dalam database.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- INFORMATION NOTE -->
+
+        <section class="disease-important-note">
+
+            <div class="note-icon">
+                ℹ
+            </div>
+
+            <div>
+
+                <h3>Informasi Penting</h3>
+
+                <p>
+                    Informasi pada halaman ini merupakan
+                    pengetahuan pendukung untuk mengenali
+                    kategori klasifikasi daun singkong.
+                    Hasil prediksi CassavaCare merupakan
+                    identifikasi awal berdasarkan citra,
+                    bukan diagnosis pasti.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="footer-brand">
+            🌿 CassavaCare
+        </div>
+
+        <p>
+            Sistem Deteksi Penyakit Daun Singkong
+            Berbasis Citra Digital
+        </p>
+
+        <small>
+            © 2026 CassavaCare. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT SEARCH
+    ====================================== -->
+
+    <script>
+
+        const diseaseSearch =
+            document.getElementById("diseaseSearch");
+
+        const diseaseCards =
+            document.querySelectorAll(".disease-modern-card");
+
+        const noResults =
+            document.getElementById("diseaseNoResults");
+
+
+        if (diseaseSearch) {
+
+            diseaseSearch.addEventListener("input", function () {
+
+                const keyword = this.value
+                    .toLowerCase()
+                    .trim();
+
+                let visibleCount = 0;
+
+                diseaseCards.forEach(function (card) {
+
+                    const searchText =
+                        card.dataset.search || "";
+
+                    const matches =
+                        searchText.includes(keyword);
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                if (noResults) {
+                    noResults.hidden = visibleCount !== 0;
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

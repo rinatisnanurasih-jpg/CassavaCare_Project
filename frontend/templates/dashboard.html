@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Selamat datang di CassavaCare, platform informasi dan identifikasi awal penyakit daun singkong.">
+
+    <title>CassavaCare | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar dashboard-navbar"
+         aria-label="Navigasi utama">
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-logo">
+
+            <img
+                src="{{ url_for('static', filename='images/cassavacare-logo-horizontal.svg') }}"
+                alt="CassavaCare Logo"
+            >
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="active"
+               aria-current="page">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('about') }}">
+                Tentang
+            </a>
+
+            <a href="{{ url_for('disease_information') }}">
+                Informasi Penyakit
+            </a>
+
+            <a href="{{ url_for('detect') }}">
+                Deteksi
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="home-main">
+
+        <!-- ================= HERO ================= -->
+        <section class="home-hero">
+
+            <div class="home-hero-content">
+
+                <span class="home-eyebrow">
+                    <span class="home-status-dot"></span>
+                    WELCOME TO CASSAVACARE
+                </span>
+
+                <h1>
+                    Kenali Kondisi
+                    Daun Singkong
+                    <span>Mulai dari Sini.</span>
+                </h1>
+
+                <p>
+                    Platform berbasis web yang membantu Anda
+                    mengenal penyakit daun singkong melalui
+                    informasi pertanian dan teknologi
+                    identifikasi berbasis citra digital.
+                </p>
+
+                <div class="home-hero-actions">
+
+                    <a href="{{ url_for('detect') }}"
+                       class="home-btn-primary">
+
+                        Mulai Jelajahi
+                        <span>→</span>
+
+                    </a>
+
+                    <a href="{{ url_for('about') }}"
+                       class="home-btn-secondary">
+
+                        Mengenal CassavaCare
+
+                    </a>
+
+                </div>
+
+                <div class="home-hero-note">
+                    🌱 Mendukung pengenalan kondisi daun singkong
+                </div>
+
+            </div>
+
+
+            <!-- HERO IMAGE -->
+            <div class="home-hero-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/cassava-hero-leaf.png') }}"
+                    alt="Daun singkong segar"
+                    fetchpriority="high"
+                >
+
+                <div class="home-image-caption">
+
+                    <span>🌿</span>
+
+                    <div>
+                        <strong>Explore Plant Health</strong>
+                        <small>Discover. Learn. Identify.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK ACCESS ================= -->
+        <section class="home-explore-section">
+
+            <div class="home-section-heading">
+
+                <span class="home-section-label">
+                    EXPLORE OUR PLATFORM
+                </span>
+
+                <h2>Jelajahi CassavaCare</h2>
+
+                <p>
+                    Temukan informasi dan fitur yang tersedia
+                    untuk membantu Anda mengenal kondisi
+                    daun singkong.
+                </p>
+
+            </div>
+
+
+            <div class="home-explore-grid">
+
+                <!-- TENTANG -->
+                <a href="{{ url_for('about') }}"
+                   class="home-explore-card">
+
+                    <div class="home-explore-icon icon-about">
+                        <span>🌿</span>
+                    </div>
+
+                    <span class="home-card-number">
+                        01 / ABOUT
+                    </span>
+
+                    <h3>Tentang CassavaCare</h3>
+
+                    <p>
+                        Kenali latar belakang, tujuan,
+                        manfaat, dan teknologi di balik
+                        pengembangan CassavaCare.
+                    </p>
+
+                    <span class="home-card-link">
+                        Kenali aplikasi →
+                    </span>
+
+                </a>
+
+
+                <!-- INFORMASI PENYAKIT -->
+                <a href="{{ url_for('disease_information') }}"
+                   class="home-explore-card">
+
+                    <div class="home-explore-icon icon-disease">
+                        <span>🔬</span>
+                    </div>
+
+                    <span class="home-card-number">
+                        02 / KNOWLEDGE
+                    </span>
+
+                    <h3>Informasi Penyakit</h3>
+
+                    <p>
+                        Pelajari karakteristik penyakit,
+                        gejala, penyebaran, dan langkah
+                        penanganan awal.
+                    </p>
+
+                    <span class="home-card-link">
+                        Pelajari penyakit →
+                    </span>
+
+                </a>
+
+
+                <!-- DETEKSI -->
+                <a href="{{ url_for('detect') }}"
+                   class="home-explore-card">
+
+                    <div class="home-explore-icon icon-detection">
+                        <span>📷</span>
+                    </div>
+
+                    <span class="home-card-number">
+                        03 / DETECTION
+                    </span>
+
+                    <h3>Deteksi Daun</h3>
+
+                    <p>
+                        Unggah gambar daun singkong
+                        untuk memulai proses validasi
+                        gambar pada aplikasi.
+                    </p>
+
+                    <span class="home-card-link">
+                        Buka halaman deteksi →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TIPS GAMBAR ================= -->
+        <section class="home-tips-section">
+
+            <div class="home-tips-heading">
+
+                <div>
+                    <span class="home-section-label">
+                        BEFORE YOU START
+                    </span>
+
+                    <h2>Persiapkan Gambar Terbaik Anda</h2>
+
+                    <p>
+                        Kualitas gambar menjadi salah satu
+                        hal penting dalam proses identifikasi
+                        kondisi daun singkong.
+                    </p>
+                </div>
+
+                <div class="home-tips-decoration">
+                    📸
+                </div>
+
+            </div>
+
+
+            <div class="home-tips-grid">
+
+                <div class="home-tip-card">
+
+                    <div class="home-tip-number">01</div>
+
+                    <div class="home-tip-icon">☀️</div>
+
+                    <h3>Pencahayaan Cukup</h3>
+
+                    <p>
+                        Ambil foto di tempat dengan
+                        pencahayaan yang baik agar warna
+                        dan kondisi daun terlihat jelas.
+                    </p>
+
+                </div>
+
+
+                <div class="home-tip-card">
+
+                    <div class="home-tip-number">02</div>
+
+                    <div class="home-tip-icon">🍃</div>
+
+                    <h3>Daun Terlihat Jelas</h3>
+
+                    <p>
+                        Pastikan objek daun menjadi fokus
+                        utama dan tidak tertutup oleh
+                        benda lainnya.
+                    </p>
+
+                </div>
+
+
+                <div class="home-tip-card">
+
+                    <div class="home-tip-number">03</div>
+
+                    <div class="home-tip-icon">📷</div>
+
+                    <h3>Hindari Foto Buram</h3>
+
+                    <p>
+                        Gunakan gambar yang tajam dan
+                        tidak terlalu jauh agar detail
+                        permukaan daun dapat terlihat.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATUS APLIKASI ================= -->
+        <section class="home-system-status">
+
+            <div class="home-status-icon">
+                🧠
+            </div>
+
+            <div class="home-status-content">
+
+                <span class="home-section-label">
+                    SYSTEM UPDATE
+                </span>
+
+                <h3>Pengembangan Model Klasifikasi</h3>
+
+                <p>
+                    Fitur unggah dan validasi gambar telah
+                    tersedia. Integrasi model MobileNetV2
+                    masih dalam tahap pengembangan agar
+                    aplikasi dapat menampilkan hasil
+                    prediksi secara otomatis.
+                </p>
+
+            </div>
+
+            <span class="home-development-badge">
+                Dalam Pengembangan
+            </span>
+
+        </section>
+
+
+        <!-- ================= FINAL CTA ================= -->
+        <section class="home-final-cta">
+
+            <div>
+                <span class="home-section-label">
+                    READY TO EXPLORE?
+                </span>
+
+                <h2>Mulai Mengenal Kondisi Daun Singkong</h2>
+
+                <p>
+                    Jelajahi berbagai informasi yang tersedia
+                    atau kunjungi halaman deteksi untuk
+                    mencoba fitur unggah gambar.
+                </p>
+            </div>
+
+            <a href="{{ url_for('disease_information') }}"
+               class="home-cta-link">
+                Jelajahi Informasi →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="dashboard-footer">
+
+        <div class="footer-brand">
+            🌿 CassavaCare
+        </div>
+
+        <p>
+            Sistem Identifikasi Awal Penyakit Daun Singkong
+            Berbasis Citra Digital
+        </p>
+
+        <small>
+            © 2026 CassavaCare. All Rights Reserved.
+        </small>
+
+    </footer>
+
+</body>
+</html>

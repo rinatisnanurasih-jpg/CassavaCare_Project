@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Data and generated model artifacts
+/data/raw/*
+!/data/raw/train_images/
+/data/raw/train_images/*
+!/data/raw/train_images/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/machine_learning/models/*
+!/machine_learning/models/.gitkeep
+/machine_learning/reports/*
+!/machine_learning/reports/.gitkeep
+
+# User uploads and local database
+/backend/uploads/*
+!/backend/uploads/.gitkeep
+/instance/*
+!/instance/.gitkeep
+/database/*.db
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

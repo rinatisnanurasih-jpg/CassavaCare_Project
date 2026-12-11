@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Profil, tujuan, dan teknologi pengembangan aplikasi CassavaCare.">
+
+    <title>Tentang CassavaCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="about-body">
+
+    <!-- NAVBAR -->
+    <nav class="navbar dashboard-navbar" aria-label="Navigasi utama">
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-logo">
+            <img
+                src="{{ url_for('static', filename='images/cassavacare-logo-horizontal.svg') }}"
+                alt="CassavaCare Logo"
+            >
+        </a>
+
+        
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}"
+        class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('about') }}"
+        class="{{ 'active' if request.endpoint == 'about' else '' }}">
+            Tentang
+        </a>
+
+        <a href="{{ url_for('disease_information') }}"
+        class="{{ 'active' if request.endpoint == 'disease_information' else '' }}">
+            Informasi Penyakit
+        </a>
+
+        <a href="{{ url_for('detect') }}"
+        class="{{ 'active' if request.endpoint == 'detect' else '' }}">
+            Deteksi
+        </a>
+
+    </div>
+
+    </nav>
+
+
+    <main class="about-main">
+
+        <!-- HERO TENTANG -->
+        <section class="about-hero">
+
+            <div class="about-hero-content">
+
+                <span class="about-eyebrow">
+                    OUR STORY
+                </span>
+
+                <h1>
+                    Mengenal
+                    <span>CassavaCare</span>
+                </h1>
+
+                <p>
+                    Sebuah inisiatif pemanfaatan teknologi
+                    kecerdasan buatan untuk mendukung
+                    identifikasi awal penyakit daun singkong
+                    melalui citra digital.
+                </p>
+
+                <div class="about-hero-buttons">
+
+                    <a href="{{ url_for('detect') }}"
+                       class="btn-dashboard-primary">
+                        Coba Aplikasi →
+                    </a>
+
+                    <a href="{{ url_for('disease_information') }}"
+                       class="btn-dashboard-secondary">
+                        Informasi Penyakit
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="about-hero-visual">
+                <div class="about-leaf-icon">🌿</div>
+
+                <span class="about-decoration about-decoration-one"></span>
+                <span class="about-decoration about-decoration-two"></span>
+            </div>
+
+        </section>
+
+
+        <!-- LATAR BELAKANG -->
+        <section class="about-section">
+
+            <div class="about-section-heading">
+
+                <span class="about-eyebrow">
+                    LATAR BELAKANG
+                </span>
+
+                <h2>Berawal dari Permasalahan Pertanian</h2>
+
+                <p>
+                    Mengapa identifikasi kondisi daun singkong
+                    menjadi perhatian dalam pengembangan aplikasi ini?
+                </p>
+
+            </div>
+
+            <div class="about-description-card">
+
+                <p>
+                    Singkong merupakan salah satu tanaman
+                    pertanian yang memiliki nilai penting
+                    sebagai sumber pangan dan bahan baku
+                    berbagai kebutuhan industri. Dalam proses
+                    budidayanya, tanaman singkong dapat
+                    mengalami berbagai gangguan, termasuk
+                    penyakit yang menunjukkan gejala pada daun.
+                </p>
+
+                <p>
+                    Pengenalan gejala penyakit menjadi salah
+                    satu langkah penting dalam proses
+                    pemantauan kondisi tanaman. Namun,
+                    identifikasi berdasarkan pengamatan visual
+                    dapat menjadi tantangan bagi pengguna yang
+                    belum memiliki pengalaman atau pengetahuan
+                    mengenai karakteristik penyakit daun singkong.
+                </p>
+
+                <p>
+                    Berdasarkan kebutuhan tersebut, CassavaCare
+                    dikembangkan sebagai aplikasi berbasis web
+                    yang memanfaatkan pengolahan citra dan
+                    teknologi kecerdasan buatan untuk membantu
+                    proses identifikasi awal penyakit daun singkong.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TUJUAN -->
+        <section class="about-section">
+
+            <div class="about-section-heading">
+
+                <span class="about-eyebrow">
+                    TUJUAN KAMI
+                </span>
+
+                <h2>Apa yang Ingin Dicapai?</h2>
+
+                <p>
+                    CassavaCare dikembangkan dengan beberapa
+                    tujuan utama.
+                </p>
+
+            </div>
+
+            <div class="about-purpose-grid">
+
+                <article class="about-purpose-card">
+
+                    <div class="about-card-icon">🔍</div>
+
+                    <h3>Identifikasi Awal</h3>
+
+                    <p>
+                        Membantu pengguna mengenali indikasi
+                        penyakit daun singkong berdasarkan
+                        gambar digital.
+                    </p>
+
+                </article>
+
+
+                <article class="about-purpose-card">
+
+                    <div class="about-card-icon">🤖</div>
+
+                    <h3>Inovasi Teknologi</h3>
+
+                    <p>
+                        Mengembangkan pemanfaatan kecerdasan
+                        buatan dan Deep Learning dalam bidang
+                        pertanian.
+                    </p>
+
+                </article>
+
+
+                <article class="about-purpose-card">
+
+                    <div class="about-card-icon">🌱</div>
+
+                    <h3>Meningkatkan Pengetahuan</h3>
+
+                    <p>
+                        Menyediakan informasi pendukung
+                        agar pengguna lebih mengenal
+                        karakteristik penyakit daun singkong.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANFAAT -->
+        <section class="about-section">
+
+            <div class="about-section-heading">
+
+                <span class="about-eyebrow">
+                    MANFAAT APLIKASI
+                </span>
+
+                <h2>Bagaimana CassavaCare Membantu?</h2>
+
+                <p>
+                    Aplikasi ini dirancang untuk memberikan
+                    kemudahan dalam memperoleh informasi
+                    mengenai kondisi daun singkong.
+                </p>
+
+            </div>
+
+            <div class="about-description-card">
+
+                <p>
+                    <strong>1. Akses identifikasi melalui web</strong><br>
+                    Pengguna dapat mengakses aplikasi melalui
+                    browser tanpa perlu memasang aplikasi
+                    desktop khusus.
+                </p>
+
+                <p>
+                    <strong>2. Informasi klasifikasi</strong><br>
+                    Pengguna dapat mempelajari kategori
+                    penyakit daun singkong yang menjadi
+                    cakupan sistem.
+                </p>
+
+                <p>
+                    <strong>3. Informasi penanganan awal</strong><br>
+                    Aplikasi direncanakan menyediakan
+                    rekomendasi informasi penanganan yang
+                    relevan dengan kategori penyakit.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEKNOLOGI -->
+        <section class="about-section">
+
+            <div class="about-section-heading">
+
+                <span class="about-eyebrow">
+                    TEKNOLOGI PENGEMBANGAN
+                </span>
+
+                <h2>Dibangun dengan Teknologi</h2>
+
+                <p>
+                    Beberapa teknologi yang digunakan
+                    dalam pengembangan CassavaCare.
+                </p>
+
+            </div>
+
+            <div class="about-technology-card">
+
+                <div class="technology-item">
+                    <strong>Python</strong>
+                    <span>Bahasa pemrograman</span>
+                </div>
+
+                <div class="technology-item">
+                    <strong>Flask</strong>
+                    <span>Framework backend</span>
+                </div>
+
+                <div class="technology-item">
+                    <strong>SQLite</strong>
+                    <span>Basis data</span>
+                </div>
+
+                <div class="technology-item">
+                    <strong>HTML, CSS, JS</strong>
+                    <span>Antarmuka aplikasi</span>
+                </div>
+
+                <div class="technology-item">
+                    <strong>CNN</strong>
+                    <span>Metode klasifikasi citra</span>
+                </div>
+
+                <div class="technology-item">
+                    <strong>MobileNetV2</strong>
+                    <span>Model yang sedang dikembangkan</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RUANG LINGKUP DAN BATASAN -->
+        <section class="about-section">
+
+            <div class="about-section-heading">
+
+                <span class="about-eyebrow">
+                    RUANG LINGKUP
+                </span>
+
+                <h2>Hal yang Perlu Diketahui</h2>
+
+            </div>
+
+            <div class="about-description-card">
+
+                <p>
+                    CassavaCare dirancang untuk melakukan
+                    identifikasi awal berdasarkan gambar
+                    daun singkong dengan lima kategori
+                    klasifikasi yang menjadi cakupan model.
+                </p>
+
+                <p>
+                    Hasil identifikasi bergantung pada kualitas
+                    gambar dan kemampuan model yang digunakan.
+                    Oleh karena itu, hasil prediksi tidak dapat
+                    dianggap sebagai diagnosis pasti.
+                </p>
+
+                <p>
+                    Untuk memastikan kondisi tanaman dan
+                    menentukan tindakan pengendalian yang tepat,
+                    pengguna tetap disarankan melakukan
+                    pemeriksaan lebih lanjut bersama petugas
+                    atau ahli pertanian.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <section class="about-disclaimer">
+
+            <div class="about-disclaimer-icon">ⓘ</div>
+
+            <div>
+
+                <h3>Komitmen Penggunaan</h3>
+
+                <p>
+                    CassavaCare merupakan alat bantu
+                    identifikasi awal dan sumber informasi
+                    pendukung. Aplikasi ini tidak dimaksudkan
+                    untuk menggantikan pemeriksaan langsung
+                    oleh tenaga ahli di bidang pertanian.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="about-section">
+
+            <div class="about-description-card">
+
+                <div class="about-section-heading">
+
+                    <span class="about-eyebrow">
+                        EXPLORE CASSAVACARE
+                    </span>
+
+                    <h2>Mari Kenali Kondisi Daun Singkong</h2>
+
+                    <p>
+                        Mulai gunakan CassavaCare untuk
+                        mengenal fitur identifikasi awal
+                        penyakit daun singkong.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('detect') }}"
+                   class="btn-dashboard-primary">
+                    Mulai Deteksi →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <div class="footer-brand">
+            🌿 CassavaCare
+        </div>
+
+        <p>
+            Sistem Identifikasi Awal Penyakit Daun Singkong
+            Berbasis Citra Digital
+        </p>
+
+        <small>
+            © 2026 CassavaCare. All Rights Reserved.
+        </small>
+
+    </footer>
+
+</body>
+</html>

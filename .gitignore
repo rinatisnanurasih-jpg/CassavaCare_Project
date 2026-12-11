@@ -1,0 +1,8 @@
+﻿.venv/
+.venv-1/
+__pycache__/
+*.pyc
+*.bak
+.vscode/
+data/
+backend/uploads/

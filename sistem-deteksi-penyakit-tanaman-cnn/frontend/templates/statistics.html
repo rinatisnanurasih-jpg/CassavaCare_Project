@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Statistik Deteksi | CassavaCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="statistics-page">
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="navbar dashboard-navbar">
+
+        <a href="/" class="dashboard-logo">
+            <img
+                src="{{ url_for('static', filename='images/cassavacare-logo-horizontal.svg') }}"
+                alt="CassavaCare Logo"
+            >
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/">Dashboard</a>
+
+            <a href="/deteksi">Deteksi</a>
+
+            <a href="/riwayat">Riwayat</a>
+
+            <a href="/penyakit">Informasi Penyakit</a>
+
+            <a href="/statistik" class="active">Statistik</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="statistics-main">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="statistics-hero">
+
+            <div>
+
+                <span class="statistics-eyebrow">
+                    ANALYTICS DASHBOARD
+                </span>
+
+                <h1>
+                    Statistik
+                    <span>Deteksi CassavaCare</span>
+                </h1>
+
+                <p>
+                    Pantau aktivitas upload gambar dan distribusi
+                    hasil klasifikasi penyakit daun singkong
+                    melalui visualisasi data.
+                </p>
+
+            </div>
+
+            <div class="statistics-hero-icon">
+                <span>📊</span>
+            </div>
+
+        </section>
+
+
+        {% if error %}
+
+            <div class="statistics-error">
+                {{ error }}
+            </div>
+
+        {% elif statistics %}
+
+
+        <!-- =====================================
+             RINGKASAN STATISTIK
+        ====================================== -->
+
+        <section class="statistics-summary">
+
+            <div class="statistics-card">
+
+                <div class="statistics-icon green">
+                    ◷
+                </div>
+
+                <div>
+                    <span>Total Upload</span>
+
+                    <h2>
+                        {{ statistics.summary.total_upload }}
+                    </h2>
+
+                    <small>Seluruh gambar yang diunggah</small>
+                </div>
+
+            </div>
+
+
+            <div class="statistics-card">
+
+                <div class="statistics-icon blue">
+                    ✓
+                </div>
+
+                <div>
+                    <span>Berhasil Diprediksi</span>
+
+                    <h2>
+                        {{ statistics.summary.total_predicted }}
+                    </h2>
+
+                    <small>Data dengan status predicted</small>
+                </div>
+
+            </div>
+
+
+            <div class="statistics-card">
+
+                <div class="statistics-icon orange">
+                    ⏳
+                </div>
+
+                <div>
+                    <span>Menunggu Prediksi</span>
+
+                    <h2>
+                        {{ statistics.summary.total_waiting }}
+                    </h2>
+
+                    <small>Data dengan status uploaded</small>
+                </div>
+
+            </div>
+
+
+            <div class="statistics-card">
+
+                <div class="statistics-icon red">
+                    !
+                </div>
+
+                <div>
+                    <span>Gagal Diproses</span>
+
+                    <h2>
+                        {{ statistics.summary.total_failed }}
+                    </h2>
+
+                    <small>Data dengan status failed</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             GRAFIK DISTRIBUSI PENYAKIT
+        ====================================== -->
+
+        <section class="statistics-content-card">
+
+            <div class="statistics-heading">
+
+                <div>
+
+                    <span class="statistics-section-label">
+                        CLASSIFICATION ANALYTICS
+                    </span>
+
+                    <h2>Distribusi Hasil Klasifikasi</h2>
+
+                    <p>
+                        Jumlah gambar yang berhasil diklasifikasikan
+                        pada setiap kategori.
+                    </p>
+
+                </div>
+
+                <span class="statistics-tag">
+                    5 Kategori
+                </span>
+
+            </div>
+
+
+            {% if statistics.summary.total_predicted > 0 %}
+
+                <div class="distribution-list">
+
+                    {% for item in statistics.disease_distribution %}
+
+                    <div class="distribution-item">
+
+                        <div class="distribution-info">
+
+                            <div>
+                                <strong>{{ item.name }}</strong>
+
+                                <small>{{ item.code }}</small>
+                            </div>
+
+                            <span>{{ item.total }} gambar</span>
+
+                        </div>
+
+
+                        <div class="distribution-track">
+
+                            <div
+                                class="distribution-fill"
+                                style="width: {{ (item.total / statistics.summary.total_predicted * 100) }}%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="distribution-percentage">
+
+                            {{ "%.1f"|format(
+                                item.total / statistics.summary.total_predicted * 100
+                            ) }}%
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="statistics-empty">
+
+                    <div>📊</div>
+
+                    <h3>Belum Ada Data Klasifikasi</h3>
+
+                    <p>
+                        Grafik distribusi akan muncul setelah
+                        model CNN berhasil melakukan prediksi
+                        dan menyimpan hasilnya ke database.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =====================================
+             GRAFIK AKTIVITAS UPLOAD
+        ====================================== -->
+
+        <section class="statistics-content-card">
+
+            <div class="statistics-heading">
+
+                <div>
+
+                    <span class="statistics-section-label">
+                        UPLOAD ACTIVITY
+                    </span>
+
+                    <h2>Aktivitas Upload</h2>
+
+                    <p>
+                        Jumlah gambar yang diunggah selama
+                        tujuh hari terakhir.
+                    </p>
+
+                </div>
+
+                <span class="statistics-tag">
+                    7 Hari Terakhir
+                </span>
+
+            </div>
+
+
+            <div class="activity-chart">
+
+                {% for item in statistics.daily_activity %}
+
+                <div class="activity-column">
+
+                    <span class="activity-value">
+                        {{ item.total }}
+                    </span>
+
+                    <div class="activity-bar-container">
+
+                        <div
+                            class="activity-bar"
+                            style="height: {{ (item.total / statistics.max_daily_activity * 100) if statistics.max_daily_activity > 0 else 0 }}%;"
+                        ></div>
+
+                    </div>
+
+                    <span class="activity-label">
+                        {{ item.label }}
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="activity-description">
+                Total upload selama tujuh hari terakhir:
+
+                <strong>
+                    {{ statistics.daily_activity
+                       |sum(attribute='total') }}
+                    gambar
+                </strong>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             KETERANGAN
+        ====================================== -->
+
+        <section class="statistics-note">
+
+            <span>ℹ</span>
+
+            <div>
+
+                <strong>Informasi Statistik</strong>
+
+                <p>
+                    Statistik ini dihitung berdasarkan data
+                    riwayat pada database CassavaCare.
+                    Distribusi kategori hanya menghitung
+                    gambar yang sudah memiliki status predicted.
+                    Jumlah upload mencakup seluruh status.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="dashboard-footer">
+
+        <div class="footer-brand">
+            <img
+                src="{{ url_for('static', filename='images/cassavacare-logo-horizontal.svg') }}"
+                alt="CassavaCare Logo"
+            >
+        </div>
+
+        <p>
+            Sistem Deteksi Penyakit Daun Singkong
+            Berbasis Citra Digital
+        </p>
+
+        <small>
+            © 2026 CassavaCare. All Rights Reserved.
+        </small>
+
+    </footer>
+
+</body>
+
+</html>
